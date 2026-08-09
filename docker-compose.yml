@@ -1,0 +1,41 @@
+name: noteflow
+
+services:
+  noteflow:
+    build: .
+    image: noteflow:latest
+    container_name: noteflow
+    restart: unless-stopped
+    ports:
+      - "8299:8080"
+    volumes:
+      # Il database SQLite (tutte le tue note) vive qui, fuori dal
+      # container: sopravvive a riavvii, aggiornamenti, e ricreazioni
+      # del container. Cambia il percorso a sinistra se preferisci
+      # un'altra cartella sul tuo NAS/CasaOS.
+      - ./data:/data
+    environment:
+      - NOTEFLOW_DB_PATH=/data/noteflow.sqlite
+
+# ============================================
+# Metadati opzionali per l'App Store di CasaOS
+# (puramente estetici: icona/descrizione nella UI,
+# l'app funziona identicamente anche senza questo blocco)
+# ============================================
+x-casaos:
+  architectures:
+    - amd64
+    - arm64
+  main: noteflow
+  description:
+    en_us: A self-hosted, beautiful note-taking app with folders, favorites, backup/restore and rich text editing.
+    it_it: App di note autoospitata, con cartelle, preferiti, backup/ripristino ed editor di testo ricco.
+  tagline:
+    en_us: Your notes, your server.
+    it_it: Le tue note, sul tuo server.
+  title:
+    en_us: NoteFlow
+  category: Productivity
+  port_map: "8299"
+  developer: mrrearm
+  author: mrrearm
