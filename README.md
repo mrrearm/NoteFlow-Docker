@@ -27,6 +27,9 @@ docker compose up -d --build
 
 L'app sarà raggiungibile su `http://INDIRIZZO-DEL-TUO-NAS:8299`
 
+## Indirizzo icona da mettere su Casa OS:
+https://i.ibb.co/Q72RDyhb/Note-Flow.png
+
 ## Primo accesso
 
 Un utente demo è già pronto: **demo@noteflow.app** / **demo1234** — oppure registra il tuo account dalla pagina di login.
